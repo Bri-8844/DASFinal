@@ -185,7 +185,7 @@ using (var scope = app.Services.CreateScope())
             "Se procesó el administrador inicial desde la configuración. " +
             "Elimine las variables AdminInicial__Email y AdminInicial__Password del servidor.");
     }
-}
+
 
 // Ejecutar una sola vez y solo en desarrollo: dotnet run -- --sembrar-demo
 if (args.Contains("--sembrar-demo"))
