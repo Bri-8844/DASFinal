@@ -18,11 +18,14 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Restaurar dependencias NuGet
+        run: dotnet restore GestionFTTH.Web/GestionFTTH.Web.csproj
+
       - name: Instalar herramienta EF Core
-        run: dotnet tool install --global dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 8.*
 
       - name: Generar script SQL de migraciones
-        run: dotnet ef migrations script --idempotent -o ./migracion.sql --project GestionFTTH.Web/GestionFTTH.Web.csproj
+        run: dotnet ef migrations script --idempotent -o ./migracion.sql --project GestionFTTH.Web/GestionFTTH.Web.csproj --startup-project GestionFTTH.Web/GestionFTTH.Web.csproj
 
       - name: Guardar script SQL para descargar
         uses: actions/upload-artifact@v4
