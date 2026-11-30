@@ -154,8 +154,7 @@ app.MapRazorPages();
 
 using (var scope = app.Services.CreateScope())
 {
-    if (app.Environment.IsDevelopment())
-    {
+    
         // En desarrollo se aplican automáticamente las migraciones pendientes
         // (solo agregan estructura; no eliminan datos).
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
