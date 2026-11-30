@@ -12,14 +12,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 
-// Configurar Kestrel para escuchar en el puerto dinámico de Vercel
-var port = Environment.GetEnvironmentVariable("PORT") ?? "80";
-builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
-
-// ... el resto de tus servicios (AddControllersWithViews, DbContext, etc.) ...
-
-
-
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
