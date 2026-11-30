@@ -21,6 +21,9 @@ jobs:
       - name: Restaurar dependencias NuGet
         run: dotnet restore GestionFTTH.Web/GestionFTTH.Web.csproj
 
+      - name: Compilar proyecto para ver errores
+        run: dotnet build GestionFTTH.Web/GestionFTTH.Web.csproj
+
       - name: Instalar herramienta EF Core
         run: dotnet tool install --global dotnet-ef --version 8.*
 
@@ -44,3 +47,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./publish/
           server-dir: /wwwroot/
+
