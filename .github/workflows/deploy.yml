@@ -1,9 +1,13 @@
 name: Desplegar en MonsterASP via FTP
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar por FTP después de aplicar migraciones en la base de datos'
+        required: true
+        type: boolean
+        default: false
 
 jobs:
   build-and-deploy:
@@ -40,6 +44,7 @@ jobs:
         run: dotnet publish GestionFTTH.Web/GestionFTTH.Web.csproj -c Release -o ./publish
 
       - name: Subir archivos por FTPS a MonsterASP
+        if: ${{ inputs.publicar }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
