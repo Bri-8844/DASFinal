@@ -154,38 +154,27 @@ app.MapRazorPages();
 
 using (var scope = app.Services.CreateScope())
 {
-    
-        // En desarrollo se aplican automáticamente las migraciones pendientes
-        // (solo agregan estructura; no eliminan datos).
+    // Las migraciones de producción se ejecutan mediante el script SQL revisado,
+    // antes de publicar. No se modifica automáticamente la base de datos al iniciar.
+    if (app.Environment.IsDevelopment())
+    {
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         await db.Database.MigrateAsync();
     }
 
-    await IdentitySeeder.CrearRolesAsync(
-        scope.ServiceProvider);
+    await IdentitySeeder.CrearRolesAsync(scope.ServiceProvider);
 
     if (app.Environment.IsDevelopment())
     {
-        // Desarrollo: credenciales obligatorias en user secrets
-        await IdentitySeeder.CrearAdminInicialAsync(
-            scope.ServiceProvider,
-            app.Configuration);
+        await IdentitySeeder.CrearAdminInicialAsync(scope.ServiceProvider, app.Configuration);
     }
     else if (!string.IsNullOrWhiteSpace(app.Configuration["AdminInicial:Email"]) &&
              !string.IsNullOrWhiteSpace(app.Configuration["AdminInicial:Password"]))
     {
-        // Producción: solo si se configuraron explícitamente (variables de entorno
-        // AdminInicial__Email / AdminInicial__Password) para el primer arranque.
-        // Es idempotente: si la cuenta ya existe no la modifica.
-        await IdentitySeeder.CrearAdminInicialAsync(
-            scope.ServiceProvider,
-            app.Configuration);
-
-        app.Logger.LogWarning(
-            "Se procesó el administrador inicial desde la configuración. " +
-            "Elimine las variables AdminInicial__Email y AdminInicial__Password del servidor.");
+        await IdentitySeeder.CrearAdminInicialAsync(scope.ServiceProvider, app.Configuration);
+        app.Logger.LogWarning("Se procesó el administrador inicial. Retire sus credenciales de la configuración del servidor.");
     }
-
+}
 
 // Ejecutar una sola vez y solo en desarrollo: dotnet run -- --sembrar-demo
 if (args.Contains("--sembrar-demo"))
